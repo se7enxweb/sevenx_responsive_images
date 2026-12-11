@@ -33,6 +33,47 @@ html[data-exp-theme="dark"] {
     }
 }
 
+/* screenshots in a scope, as digg.one's .digg-shot (sevenx_diggclone digg_lightbox.css): the main image
+   (templates/responsive_images/main_image.tpl, figure.exp-shot) across the column, and every image that opens the
+   view with a frame, rounded corners and a shadow. The site's tokens when it has them (--g-*), else digg.one's
+   values; the tokens carry the site's dark values. */
+:root {
+    --exp-shot-border: var( --g-border, #d8dee6 );
+    --exp-shot-radius: var( --g-radius-sm, 6px );
+    --exp-shot-shadow: var( --g-shadow-sm, 0 1px 4px rgba( 10, 58, 98, 0.12 ) );
+    --exp-shot-caption: var( --g-text-muted, #5b6573 );
+}
+html[data-exp-theme="dark"] {
+    --exp-shot-border: var( --g-border, #2a3441 );
+    --exp-shot-caption: var( --g-text-muted, #9aa5b4 );
+}
+.exp-shot {
+    margin: 12px 0 20px;
+    max-width: 100%;
+}
+.exp-shot .exp-lightbox-link,
+.exp-shot img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+[data-exp-lightbox-scope] .exp-lightbox-link img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var( --exp-shot-border );
+    border-radius: var( --exp-shot-radius );
+    box-shadow: var( --exp-shot-shadow );
+}
+.exp-shot-caption,
+.exp-shot-caption p {
+    margin: 6px 0 0;
+    color: var( --exp-shot-caption );
+    font-size: 13px;
+    line-height: 1.4;
+}
+
 /* an image in the page that opens the view: never wider than its column, a zoom cursor, a visible focus ring */
 .exp-lightbox-link {
     display: inline-block;

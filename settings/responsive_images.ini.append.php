@@ -7,6 +7,10 @@ Enabled=enabled
 # The image alias the view opens (original: the uploaded image; any alias of image.ini works)
 ImageAlias=original
 
+# The image alias a page's main image is shown in, as a screenshot across the column
+# (templates/responsive_images/main_image.tpl, .exp-shot)
+ShotAlias=large
+
 # Where images open in the view. A page is a scope when its node is one of Subtrees[] or below one of them, or
 # when AllFullViews=enabled. The template that renders the full view marks it with
 # {include uri='design:responsive_images/scope_attributes.tpl' node=$node}.
