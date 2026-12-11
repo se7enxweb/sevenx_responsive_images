@@ -1,0 +1,4 @@
+{* The attribute that gives an image its larger version for the image view, written inside the <img> tag:
+   <img src=... {include uri='design:responsive_images/img_attributes.tpl' attribute=$attribute} />
+   Input: attribute - the ezimage attribute. The alias is responsive_images.ini [LightboxSettings] ImageAlias.
+   Only the attribute is written; the JavaScript opens it only inside a scope (scope_attributes.tpl). *}{if ezini( 'LightboxSettings', 'Enabled', 'responsive_images.ini' )|eq( 'enabled' )}{def $exp_lb_alias = ezini( 'LightboxSettings', 'ImageAlias', 'responsive_images.ini' )}{if and( is_set( $attribute ), $attribute.content.is_valid, is_set( $attribute.content[$exp_lb_alias] ), $attribute.content[$exp_lb_alias].url )} data-exp-lightbox-src={$attribute.content[$exp_lb_alias].url|ezroot}{/if}{undef $exp_lb_alias}{/if}

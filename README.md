@@ -1,0 +1,42 @@
+# 7x Responsive Images (sevenx_responsive_images)
+
+Content images on an Exponential site open in a larger, responsive image view over the page: digg.one's lightbox,
+packaged as an extension and driven by settings.
+
+- A click or tap on an image opens its larger version; a click or tap on the open image switches between "fit the
+  screen" and full size, and phones pinch-zoom as usual.
+- Closes with the close button, a click or tap outside the image, or Escape; the focus goes back to the image link.
+- The dialog is `aria-modal` and keeps the focus inside. Image links are ordinary links: keyboard reachable, and
+  without JavaScript they open the image itself.
+- Light and dark mode: `html[data-exp-theme="dark"]`, else the visitor's system setting.
+- No inline CSS: everything is in `design/standard/stylesheets/exp_responsive_images.css`.
+
+## Install
+
+1. Put the extension in `extension/sevenx_responsive_images` and activate it (`ActiveExtensions[]` or the
+   siteaccess's `ActiveAccessExtensions[]`), then regenerate the autoloads and clear the INI, design and template
+   caches.
+2. Its `settings/design.ini.append.php` adds the stylesheet and the script to `CSSFileList[]` and
+   `JavaScriptList[]`, which the pagelayout loads.
+3. Mark where images open and which images have a larger version:
+   - in the full view template, inside the start tag of the content element:
+     `<div class="content-view-full"{include uri='design:responsive_images/scope_attributes.tpl' node=$node}>`
+   - in the image datatype view (`content/datatype/view/ezimage.tpl`), inside the `<img>` tag:
+     `{include uri='design:responsive_images/img_attributes.tpl' attribute=$attribute}`
+
+## Settings: responsive_images.ini [LightboxSettings]
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `Enabled` | `enabled` | `disabled`: the templates write nothing, pages are unchanged |
+| `ImageAlias` | `original` | the image alias the view opens |
+| `AllFullViews` | `disabled` | `enabled`: every full view that includes `scope_attributes.tpl` is a scope |
+| `Subtrees[]` | empty | node ids: a page at or below one of them is a scope |
+| `ExcludeSelectors[]` | `.no-lightbox img`, `img.no-lightbox` | images that never open in the view |
+| `CloseLabel`, `DialogLabel`, `OpenLabel` | `Close`, `Image`, `Open the larger image` | labels |
+
+## License
+
+GNU General Public License v2.0 or (at your option) any later version. See LICENSE.
+
+The image view comes from sevenx_diggclone (digg.one), GPL-2.0-or-later, by 7x.

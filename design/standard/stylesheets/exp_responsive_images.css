@@ -1,0 +1,133 @@
+/* 7x Responsive Images: the image links in a scope and the image view dialog (javascript/exp_responsive_images.js).
+   The dialog is digg.one's lightbox (sevenx_diggclone, design digg_account, stylesheets/digg_lightbox.css).
+   Colors are custom properties with a value for light and for dark: html[data-exp-theme="dark"] (the site's switch),
+   else the visitor's system setting. Loaded through design.ini [StylesheetSettings] CSSFileList. */
+
+:root {
+    --exp-lb-backdrop: rgba( 8, 16, 28, 0.97 );
+    --exp-lb-caption: #f1f4f8;
+    --exp-lb-image-bg: #fff;
+    --exp-lb-button-bg: rgba( 8, 16, 28, 0.6 );
+    --exp-lb-button-fg: #fff;
+    --exp-lb-button-hover: #0d48a6;
+    --exp-lb-focus: #0d48a6;
+}
+html[data-exp-theme="dark"] {
+    --exp-lb-backdrop: rgba( 3, 6, 12, 0.97 );
+    --exp-lb-caption: #e6ebf2;
+    --exp-lb-image-bg: #111827;
+    --exp-lb-button-bg: rgba( 3, 6, 12, 0.7 );
+    --exp-lb-button-fg: #f1f4f8;
+    --exp-lb-button-hover: #3b82f6;
+    --exp-lb-focus: #93c5fd;
+}
+@media ( prefers-color-scheme: dark ) {
+    html:not( [data-exp-theme] ) {
+        --exp-lb-backdrop: rgba( 3, 6, 12, 0.97 );
+        --exp-lb-caption: #e6ebf2;
+        --exp-lb-image-bg: #111827;
+        --exp-lb-button-bg: rgba( 3, 6, 12, 0.7 );
+        --exp-lb-button-fg: #f1f4f8;
+        --exp-lb-button-hover: #3b82f6;
+        --exp-lb-focus: #93c5fd;
+    }
+}
+
+/* an image in the page that opens the view: never wider than its column, a zoom cursor, a visible focus ring */
+.exp-lightbox-link {
+    display: inline-block;
+    max-width: 100%;
+    cursor: zoom-in;
+}
+.exp-lightbox-link img {
+    max-width: 100%;
+    height: auto;
+}
+.exp-lightbox-link:focus-visible {
+    outline: 3px solid var( --exp-lb-focus );
+    outline-offset: 3px;
+}
+
+/* the open dialog */
+html.exp-lightbox-open,
+html.exp-lightbox-open body {
+    overflow: hidden;
+}
+.exp-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 12px 12px;
+    background: var( --exp-lb-backdrop );
+    cursor: zoom-out;
+}
+.exp-lightbox-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-height: calc( 100vh - 110px );
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y pinch-zoom;
+}
+.exp-lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: calc( 100vh - 120px );
+    width: auto;
+    height: auto;
+    border-radius: 4px;
+    background: var( --exp-lb-image-bg );
+    cursor: zoom-in;
+}
+.exp-lightbox.is-zoomed .exp-lightbox-stage {
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.exp-lightbox.is-zoomed .exp-lightbox-image {
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+}
+.exp-lightbox-caption {
+    margin: 10px 0 0;
+    max-width: 900px;
+    color: var( --exp-lb-caption );
+    font-size: 14px;
+    text-align: center;
+}
+.exp-lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var( --exp-lb-button-fg );
+    border-radius: 50%;
+    background: var( --exp-lb-button-bg );
+    color: var( --exp-lb-button-fg );
+    font-size: 32px;
+    line-height: 40px;
+    cursor: pointer;
+}
+.exp-lightbox-close:hover,
+.exp-lightbox-close:focus {
+    background: var( --exp-lb-button-hover );
+    outline: 3px solid var( --exp-lb-button-fg );
+    outline-offset: 2px;
+}
+@media ( max-width: 600px ) {
+    .exp-lightbox {
+        padding: 60px 4px 8px;
+    }
+    .exp-lightbox-caption {
+        font-size: 13px;
+        padding: 0 8px;
+    }
+}
