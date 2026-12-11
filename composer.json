@@ -1,18 +1,30 @@
 {
     "name": "se7enxweb/sevenx_responsive_images",
-    "description": "Content images open in a larger, responsive image view (the digg.one lightbox) on Exponential sites: settings-driven, keyboard accessible, light and dark mode.",
-    "type": "ezpublish-legacy-extension",
+    "description": "7x Responsive Images for Exponential: content images open in a larger, responsive image view (the digg.one lightbox), settings-driven, keyboard accessible, light and dark mode, no inline CSS.",
+    "type": "exponential-extension",
+    "keywords": [ "exponential", "exponential-legacy", "extension", "images", "lightbox", "image view", "responsive", "accessibility", "dark mode" ],
+    "homepage": "https://github.com/se7enxweb/sevenx_responsive_images",
     "license": "GPL-2.0-or-later",
     "authors": [
         {
             "name": "7x",
-            "homepage": "https://se7enx.com"
+            "homepage": "https://se7enx.com",
+            "email": "info@se7enx.com",
+            "role": "Developer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/sevenx_responsive_images/issues",
+        "source": "https://github.com/se7enxweb/sevenx_responsive_images"
+    },
     "require": {
-        "php": ">=8.0"
+        "php": "^8.0",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "ezpublish-legacy-extension-name": "sevenx_responsive_images"
+        "exponential": { "status": "community" },
+        "exponential-extension-name": "sevenx_responsive_images",
+        "ezpublish-legacy-extension-name": "sevenx_responsive_images",
+        "installer-name": "sevenx_responsive_images"
     }
 }
