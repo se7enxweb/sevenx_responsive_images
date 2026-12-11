@@ -17,6 +17,10 @@ ShotAlias=large
 AllFullViews=disabled
 Subtrees[]
 
+# Where a page's main image is shown as a screenshot across the column (main_image.tpl) instead of the site's own
+# place for it: node ids, the page at or below one of them
+ShotSubtrees[]
+
 # Images that never open in the view, as CSS selectors matched against the image (logos, author photos, icons)
 ExcludeSelectors[]
 ExcludeSelectors[]=.no-lightbox img

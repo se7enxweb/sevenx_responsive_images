@@ -21,6 +21,8 @@ packaged as an extension and driven by settings.
 3. Mark where images open and which images have a larger version:
    - in the full view template, inside the start tag of the content element:
      `<div class="content-view-full"{include uri='design:responsive_images/scope_attributes.tpl' node=$node}>`
+     or, for the whole site with `AllFullViews=enabled`, once in the pagelayout around `{$module_result.content}`:
+     `<div class="container"{include uri='design:responsive_images/scope_attributes.tpl'}>`
    - for a page's main image as a screenshot across the column (digg.one's look), where the main image goes:
      `{include uri='design:responsive_images/main_image.tpl' node=$node}`
    - in the image datatype view (`content/datatype/view/ezimage.tpl`), inside the `<img>` tag:
@@ -35,6 +37,7 @@ packaged as an extension and driven by settings.
 | `ShotAlias` | `large` | the alias of a page's main image shown across the column (`main_image.tpl`) |
 | `AllFullViews` | `disabled` | `enabled`: every full view that includes `scope_attributes.tpl` is a scope |
 | `Subtrees[]` | empty | node ids: a page at or below one of them is a scope |
+| `ShotSubtrees[]` | empty | node ids: the main image of a page at or below one of them is shown with `main_image.tpl` |
 | `ExcludeSelectors[]` | `.no-lightbox img`, `img.no-lightbox` | images that never open in the view |
 | `CloseLabel`, `DialogLabel`, `OpenLabel` | `Close`, `Image`, `Open the larger image` | labels |
 
