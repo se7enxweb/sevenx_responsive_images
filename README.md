@@ -16,8 +16,10 @@ packaged as an extension and driven by settings.
 1. Put the extension in `extension/sevenx_responsive_images` and activate it (`ActiveExtensions[]` or the
    siteaccess's `ActiveAccessExtensions[]`), then regenerate the autoloads and clear the INI, design and template
    caches.
-2. Its `settings/design.ini.append.php` adds the stylesheet and the script to `CSSFileList[]` and
-   `JavaScriptList[]`, which the pagelayout loads.
+2. Its `settings/design.ini.append.php` adds the script to `JavaScriptList[]`. Add the stylesheet at the end of the
+   site's own list (siteaccess `design.ini.append.php`, `[StylesheetSettings] CSSFileList[]=exp_responsive_images.css`):
+   an extension's entries come first, and a stylesheet before one that starts with `@import` breaks that import in
+   a packed bundle.
 3. Mark where images open and which images have a larger version:
    - in the full view template, inside the start tag of the content element:
      `<div class="content-view-full"{include uri='design:responsive_images/scope_attributes.tpl' node=$node}>`
