@@ -35,17 +35,26 @@ html[data-exp-theme="dark"] {
 
 /* screenshots in a scope, as digg.one's .digg-shot (sevenx_diggclone digg_lightbox.css): the main image
    (templates/responsive_images/main_image.tpl, figure.exp-shot) across the column, and every image that opens the
-   view with a frame, rounded corners and a shadow. The site's tokens when it has them (--g-*), else digg.one's
-   values; the tokens carry the site's dark values. */
-:root {
-    --exp-shot-border: var( --g-border, #d8dee6 );
-    --exp-shot-radius: var( --g-radius-sm, 6px );
-    --exp-shot-shadow: var( --g-shadow-sm, 0 1px 4px rgba( 10, 58, 98, 0.12 ) );
-    --exp-shot-caption: var( --g-text-muted, #5b6573 );
+   view with a frame, rounded corners and a shadow. A site sets --exp-shot-border, --exp-shot-radius, --exp-shot-shadow
+   and --exp-shot-caption in its own stylesheet to use its design tokens; these are digg.one's values, set with :where()
+   (no specificity) so a site's :root rule wins whatever the order of the stylesheets. */
+:where( :root ) {
+    --exp-shot-border: #d8dee6;
+    --exp-shot-radius: 6px;
+    --exp-shot-shadow: 0 1px 4px rgba( 10, 58, 98, 0.12 );
+    --exp-shot-caption: #5b6573;
 }
-html[data-exp-theme="dark"] {
-    --exp-shot-border: var( --g-border, #2a3441 );
-    --exp-shot-caption: var( --g-text-muted, #9aa5b4 );
+:where( html[data-exp-theme="dark"] ) {
+    --exp-shot-border: #2a3441;
+    --exp-shot-shadow: 0 1px 4px rgba( 0, 0, 0, 0.45 );
+    --exp-shot-caption: #9aa5b4;
+}
+@media ( prefers-color-scheme: dark ) {
+    :where( html:not( [data-exp-theme] ) ) {
+        --exp-shot-border: #2a3441;
+        --exp-shot-shadow: 0 1px 4px rgba( 0, 0, 0, 0.45 );
+        --exp-shot-caption: #9aa5b4;
+    }
 }
 .exp-shot {
     margin: 12px 0 20px;
